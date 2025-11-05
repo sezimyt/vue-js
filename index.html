@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue.js Практика</title>
+</head>
+<body>
+  <div id="app">
+    
+    <!-- Шаг 2: Вывод данных -->
+    <h1>{{ message }}</h1>
+
+    <!-- Шаг 3: Обработка событий -->
+    <button @click="changeMessage">Изменить сообщение</button>
+
+    <hr>
+
+    <!-- Шаг 4: Двусторонняя привязка -->
+    <input v-model="message" placeholder="Введите текст">
+    <p>Вы ввели: {{ message }}</p>
+
+    <hr>
+
+    <!-- Шаг 5: Циклы -->
+    <h2>Список задач</h2>
+    <ul>
+      <li v-for="(task, index) in tasks" :key="index">
+        {{ index + 1 }}. {{ task }}
+      </li>
+    </ul>
+
+    <hr>
+
+    <!-- Шаг 6: Условный рендеринг -->
+    <button @click="visible = !visible">
+      {{ visible ? 'Скрыть текст' : 'Показать текст' }}
+    </button>
+
+    <p v-if="visible">Этот текст можно скрыть</p>
+
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          message: 'Привет, Vue!',
+          tasks: ['Выучить Vue.js', 'Сделать проект', 'Сдать практику'],
+          visible: true
+        };
+      },
+      methods: {
+        changeMessage() {
+          this.message = 'Сообщение изменено!';
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
